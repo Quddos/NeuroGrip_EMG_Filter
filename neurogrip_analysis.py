@@ -90,6 +90,84 @@ print("Provisional activation threshold:",
 # plt.show()
 
 # HISTOGRAM ANALYSIS
+# # SECOND ONE
+# plt.figure(figsize=(11, 6))
+
+# conditions = ["REST", "CONTRACTION", "RECOVERY"]
+
+# for condition in conditions:
+
+#     data = df.loc[
+#         df["condition"] == condition,
+#         "envelope"
+#     ]
+
+#     plt.hist(
+#         data,
+#         bins=40,
+#         alpha=0.45,
+#         label=condition
+#     )
+
+# plt.axvline(
+#     83.39,
+#     color="black",
+#     linestyle="--",
+#     linewidth=2,
+#     label="Provisional threshold"
+# )
+
+# plt.xlabel("EMG Envelope")
+# plt.ylabel("Frequency (number of observations)")
+# plt.title("Distribution of EMG Envelope Across Experimental Conditions")
+
+# plt.legend()
+# plt.grid(alpha=0.25)
+# plt.tight_layout()
+
+# plt.show()
+
+
+# # ZOOMED HISTOGRAM
+
+# plt.figure(figsize=(11, 6))
+
+# for condition in conditions:
+
+#     data = df.loc[
+#         df["condition"] == condition,
+#         "envelope"
+#     ]
+
+#     plt.hist(
+#         data,
+#         bins=40,
+#         range=(0, 400),
+#         alpha=0.45,
+#         label=condition
+#     )
+
+# plt.axvline(
+#     83.39,
+#     color="black",
+#     linestyle="--",
+#     linewidth=2,
+#     label="Provisional threshold"
+# )
+
+# plt.xlabel("EMG Envelope")
+# plt.ylabel("Frequency")
+# plt.title("EMG Envelope Distribution: 0–400 Units")
+
+# plt.legend()
+# plt.grid(alpha=0.25)
+# plt.tight_layout()
+
+# plt.show()
+
+# 3RD ONE
+
+# NORMALIZED EMG DISTRIBUTIONS
 
 plt.figure(figsize=(11, 6))
 
@@ -105,6 +183,7 @@ for condition in conditions:
     plt.hist(
         data,
         bins=40,
+        density=True,
         alpha=0.45,
         label=condition
     )
@@ -118,46 +197,8 @@ plt.axvline(
 )
 
 plt.xlabel("EMG Envelope")
-plt.ylabel("Frequency (number of observations)")
-plt.title("Distribution of EMG Envelope Across Experimental Conditions")
-
-plt.legend()
-plt.grid(alpha=0.25)
-plt.tight_layout()
-
-plt.show()
-
-
-# ZOOMED HISTOGRAM
-
-plt.figure(figsize=(11, 6))
-
-for condition in conditions:
-
-    data = df.loc[
-        df["condition"] == condition,
-        "envelope"
-    ]
-
-    plt.hist(
-        data,
-        bins=40,
-        range=(0, 400),
-        alpha=0.45,
-        label=condition
-    )
-
-plt.axvline(
-    83.39,
-    color="black",
-    linestyle="--",
-    linewidth=2,
-    label="Provisional threshold"
-)
-
-plt.xlabel("EMG Envelope")
-plt.ylabel("Frequency")
-plt.title("EMG Envelope Distribution: 0–400 Units")
+plt.ylabel("Probability Density")
+plt.title("Normalized EMG Envelope Distributions")
 
 plt.legend()
 plt.grid(alpha=0.25)
